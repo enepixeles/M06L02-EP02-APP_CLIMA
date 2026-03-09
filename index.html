@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es-Cl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M06L02-EP02</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap" rel="stylesheet">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container weather">
+        <h1 class="main-title d-none">M06L02-EP02</h1>
+        
+        <section class="weather__controls text-center">
+            <!-- Puse el nombre de la ciudad dentro del value para extraerlo fácil con JS -->
+            <select id="citySelect" class="weather__select form-select shadow-none mx-auto">
+                <option value="">Selecciona una ciudad...</option>
+                <option value="-33.6117,-70.5758,Puente Alto">Puente Alto, Chile</option>
+                <option value="-33.6231,-70.5985,Bajos de Mena">Bajos de Mena, Puente Alto</option>
+                <option value="-33.6083,-70.5802,Las Mercedes">Las Mercedes, Puente Alto</option>
+                <option value="-33.6264,-70.6033,Parque Juan Pablo II">Parque Juan Pablo II, Puente Alto</option>
+                <option value="-33.4569,-70.6483,Santiago">Santiago, Chile</option>
+                <option value="-34.6131,-58.3772,Buenos Aires">Buenos Aires, Argentina</option>
+                <option value="-12.0432,-77.0282,Lima">Lima, Perú</option>
+                <option value="40.7128,-74.0060,Nueva York">Nueva York, EE.UU.</option>
+                <option value="40.4165,-3.7026,Madrid">Madrid, España</option>
+            </select>
+        </section>
+
+        <!-- Contenedor invisible para los resultados-->
+        <section id="weatherResult" class="weather__layout d-none">
+            
+            <div class="weather__header text-center mt-4">
+                <h2 id="cityName" class="weather__city">Ciudad</h2>
+                <p id="currentDate" class="weather__date">Hoy</p>
+            </div>
+
+            <div class="weather__main text-center my-4">
+                <p id="weatherDesc" class="weather__desc mb-1">Cargando...</p>
+                <div class="weather__temp-display display-1 fw-bold">
+                    <span id="todayTemp">--</span>°
+                </div>
+                <!-- El ícono cambia con JS -->
+                <i id="weatherIcon" class="bi bi-cloud-sun weather__icon-main display-1 text-primary"></i>
+            </div>
+
+            <div class="weather__details d-flex justify-content-center gap-5 text-center my-5">
+                <div>
+                    <i class="bi bi-wind fs-3"></i>
+                    <p id="windSpeed" class="mb-0 fw-bold">-- km/h</p>
+                    <small>Viento</small>
+                </div>
+                <div>
+                    <i class="bi bi-droplet fs-3"></i>
+                    <p id="humidity" class="mb-0 fw-bold">-- %</p>
+                    <small>Humedad</small>
+                </div>
+            </div>
+
+            <div class="weather__tomorrow text-center mt-5 border-top pt-4">
+                <h3 class="fs-6 text-white text-uppercase letter-spacing">Mañanana</h3>
+                <div class="d-flex justify-content-center align-items-center gap-3 mt-2">
+                    <i id="tomorrowIcon" class="bi bi-sun fs-2"></i>
+                    <span id="tomorrowTemp" class="fs-4 fw-bold">--° / --°</span>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+</body>
+</html>
